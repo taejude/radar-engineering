@@ -1,0 +1,9 @@
+@use "./base.scss";
+.page-title { letter-spacing: -.025em; font-weight: 750; }
+article h1, article h2 { letter-spacing: -.025em; }
+article h2 { border-bottom: 1px solid var(--lightgray); padding-bottom: .3rem; }
+article p, article li { line-height: 1.85; }
+article blockquote { border-left: 3px solid var(--secondary); background: var(--highlight); padding: .4rem 1rem; margin-left: 0; }
+article table { display: block; overflow-x: auto; }
+article code { font-size: .92em; }
+@media (min-width: 1200px) { article { max-width: 830px; } }
