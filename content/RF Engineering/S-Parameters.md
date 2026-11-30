@@ -10,30 +10,11 @@ Scattering parameters는 고주파 회로의 **입사파**와 **반사·전달�
 
 2포트 네트워크의 입사파와 반사파 관계는 다음과 같습니다.
 
-$$
-\begin{aligned}
-b_1 &= S_{11}a_1 + S_{12}a_2 \\
-b_2 &= S_{21}a_1 + S_{22}a_2
-\end{aligned}
-$$
+$$\begin{aligned} b_1 &= S_{11}a_1 + S_{12}a_2 \\ b_2 &= S_{21}a_1 + S_{22}a_2 \end{aligned}$$
 
 같은 관계를 행렬로 쓰면 다음과 같습니다.
 
-$$
-\begin{bmatrix}
-b_1 \\
-b_2
-\end{bmatrix}
-=
-\begin{bmatrix}
-S_{11} & S_{12} \\
-S_{21} & S_{22}
-\end{bmatrix}
-\begin{bmatrix}
-a_1 \\
-a_2
-\end{bmatrix}
-$$
+$$\begin{bmatrix} b_1 \\ b_2 \end{bmatrix} = \begin{bmatrix} S_{11} & S_{12} \\ S_{21} & S_{22} \end{bmatrix} \begin{bmatrix} a_1 \\ a_2 \end{bmatrix}$$
 
 위의 $a_1,a_2$는 각 포트의 입사파이고 $b_1,b_2$는 나가는 파입니다.
 
@@ -46,9 +27,7 @@ $$
 
 기준 임피던스 $Z_0$에서 부하 $Z_L$의 반사계수는
 
-$$
-\Gamma=\frac{Z_L-Z_0}{Z_L+Z_0}
-$$
+$$\Gamma=\frac{Z_L-Z_0}{Z_L+Z_0}$$
 
 입니다. Return Loss는 $RL=-20\log_{10}|\Gamma|$ [dB]이며, $S_{11}$의 dB 값은 $20\log_{10}|S_{11}|$입니다.
 
