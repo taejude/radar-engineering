@@ -1,6 +1,6 @@
 ---
 title: Patch Antenna Basics
-tags: [antenna, patch, mmwave]
+tags: [antenna, patch, microwave]
 ---
 # Patch Antenna Basics
 
@@ -30,10 +30,14 @@ $$
 
 ## 시뮬레이션 계획
 
-1. 77 GHz 단일 패치 초기 치수 계산
+1. 목표 주파수(예: 2.4 / 10 / 24 / 77 GHz) 선정 후 단일 패치 초기 치수 계산
 2. FEKO / HFSS / CST 모델링
 3. Substrate와 feed 위치 sweep
 4. S11, gain, efficiency, pattern 검증
 5. 배열 확장과 mutual coupling 분석
+
+> 설계 주파수는 예시이며, 공진과 방사 원리는 77 GHz에 한정되지 않습니다. 같은 기판을 가정하더라도 주파수가 바뀌면 파장에 따른 패치 크기와 제작 공차의 상대적 영향이 달라집니다.
+
+[[Frequency Scaling Examples]]
 
 [[S-Parameters]] · [[Transmission Lines and PCB]] · [[MIMO AoA Fundamentals]]

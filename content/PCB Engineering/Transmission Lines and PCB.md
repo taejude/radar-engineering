@@ -26,13 +26,17 @@ $$
 
 로 근사할 수 있습니다.
 
-## mmWave PCB 체크리스트
+## RF PCB 공통 체크리스트
 
 - Stack-up: 두께, $\varepsilon_r$, loss tangent
 - Trace: 폭, 임피던스, 표면 거칠기
 - GND: Return current path, reference plane
 - Transition: IC–PCB–Antenna 사이 불연속
 - Measurement: VNA, Calibration, De-embedding
+
+위 항목은 특정 레이더 주파수에 한정되지 않는다. 다만 주파수가 높아질수록 배선·비아·패키지의 치수와 손실 특성을 더 정밀하게 관리해야 할 수 있다.
+
+[[Frequency Scaling Examples]]에서 2.4 / 10 / 24 / 77 GHz를 비교한다.
 
 ## 함께 읽기
 

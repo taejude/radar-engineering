@@ -1,17 +1,17 @@
 ---
 title: PCB and Microstrip Fundamentals
-description: PCB부터 Microstrip 전기장·자기장, 신호 전파 및 50Ω 특성 임피던스까지
+description: 주파수에 관계없이 배우는 PCB와 Microstrip 구조·전자기장·전송선로 기초
 tags: [pcb, rf, microstrip, beginner, electromagnetics]
 ---
 
 # PCB와 Microstrip 전송선로 기초
 
-> **학습 범위:** PCB·MMIC의 역할 → PCB 적층 구조 → Microstrip의 전기장(E)과 자기장(H) → 전력 전달 → 특성 임피던스 → 77GHz 설계의 의미  
+> **학습 범위:** PCB·MMIC의 역할 → PCB 적층 구조 → Microstrip의 전기장(E)과 자기장(H) → 전력 전달 → 특성 임피던스 → 주파수에 따른 설계 변화  
 > **선수지식:** 전압, 전류, 기본적인 전자기학 개념 정도. 처음 읽는 사람을 기준으로 작성.
 
 ## 0. 전체 구조부터 보기
 
-레이더 하드웨어의 대표적인 RF 신호 경로는 다음과 같이 이해할 수 있다.
+RF 회로와 레이더 하드웨어에서 볼 수 있는 **하나의 예시 경로**는 다음과 같다. 아래 구조는 일반 RF 시스템에도 적용되며, 특정 77 GHz 전용 구조가 아니다.
 
 ![MMIC에서 PCB 전송선로를 거쳐 안테나로 전달되는 경로](../assets/diagrams/radar-signal-chain.svg)
 
@@ -187,35 +187,40 @@ Microstrip의 $Z_0$는 주로 **선로 폭 $w$, 접지까지의 거리 $h$, 유�
 | 상대 유전율 $\varepsilon_r$ 증가 | $Z_0$ 감소 |
 
 > [!important] 50Ω이 절대적인 자연법칙은 아니다
-> RF 회로에서 널리 사용하는 시스템 기준값이다. PCB 설계자가 기판과 선로 형상을 조절해 목표 특성 임피던스에 가까워지도록 설계한다. 77GHz에서는 도체 두께·표면 거칠기·제조 공차·분산·연결부까지 검증해야 한다.
+> RF 회로에서 널리 사용하는 시스템 기준값이다. PCB 설계자가 기판과 선로 형상을 조절해 목표 특성 임피던스에 가까워지도록 설계한다. 주파수가 높아지거나 선로가 전기적으로 길어질수록 도체 두께·표면 거칠기·제조 공차·분산·연결부 등의 영향을 점검해야 한다.
 
 반사계수, $S_{11}$, VSWR, Smith Chart는 **다음 수업**에서 상세히 학습한다.
 
-## 8. 왜 77GHz에서 매우 중요한가?
+## 8. 주파수가 바뀌면 무엇이 달라질까?
 
-77GHz 자유공간 파장은
+핵심 식은 특정 주파수에 한정되지 않는다.
 
-$$
-\lambda_0=\frac{c}{f}\approx 3.89\,\mathrm{mm}
-$$
+$\lambda_0=\frac{c}{f}$
 
-이다. Quasi-TEM 근사에서
+Quasi-TEM Microstrip의 저손실 근사에서
 
-$$
-\lambda_g\approx\frac{c}{f\sqrt{\varepsilon_{\rm eff}}}
-$$
+$\lambda_g\approx\frac{c}{f\sqrt{\varepsilon_{\rm eff}}}$
 
-이고, **예시로** $\varepsilon_{\rm eff}=2.8$이라면 $\lambda_g\approx2.33\,\mathrm{mm}$이다.
+이고, 선로 길이가 $\Delta l$만큼 다르면 진행파 위상차는
 
-이 조건에서 **선로 길이 1mm 차이**에 대응하는 진행파 위상차는
+$\Delta\phi=\frac{2\pi\Delta l}{\lambda_g}$
 
-$$
-\Delta\phi=\beta\Delta l
-=\frac{2\pi\Delta l}{\lambda_g}
-\approx155^\circ
-$$
+이다.
 
-이다. 실제 위상은 기판·선로·주파수에 따라 달라진다. 특히 MIMO 채널 간 경로 길이 차이는 위상 불일치를 만들 수 있다. 이는 설계에서 의도하거나 보정할 수도 있으므로 길이가 다르다고 반드시 오류인 것은 아니다.
+| 주파수 | 자유공간 파장 $\lambda_0$ | 1 mm의 자유공간 위상차 |
+| --- | --- | --- |
+| 2.4 GHz | 약 125 mm | 약 2.9° |
+| 10 GHz | 약 30 mm | 약 12° |
+| 24 GHz | 약 12.5 mm | 약 28.8° |
+| 77 GHz | 약 3.89 mm | 약 92.4° |
+
+위 표의 위상차는 **자유공간 기준**이다. PCB 내 실제 위상차는 기판과 전송선로의 $\varepsilon_{\rm eff}$에 따라 달라진다.
+
+**별도의 77 GHz Microstrip 예시:** $\varepsilon_{\rm eff}=2.8$이라면 $\lambda_g\approx2.33\,\mathrm{mm}$이고, 1 mm 길이 차이에 대응하는 진행파 위상차는 약 **155°**가 된다. 이 숫자는 모든 주파수·기판에 통용되는 값이 아니다.
+
+안테나 배열이나 다중 채널 회로에서 선로 길이 차이가 있으면 위상이 달라질 수 있다. 설계에서 의도한 차이거나 보정 가능한 오차일 수 있으므로 길이가 다르다는 사실만으로 고장을 의미하지 않는다.
+
+더 다양한 예시는 [[Frequency Scaling Examples]]에서 비교한다.
 
 ## 9. 교재와 함께 읽기
 
@@ -232,7 +237,7 @@ $$
 | p. 170–171 | 187–188 | Figures 9.4, 9.5 | MMIC 연결, Patch Antenna 급전 |
 
 > [!note] 교재 내용과 보충 설명의 구분
-> 교재 Chapter 9에서는 PCB 기판 재료·공차, 전송선로 종류 및 mmWave 하드웨어 연결 문제를 다룬다. 본 노트의 전기장/자기장, Poynting vector, 50Ω 특성 임피던스 설명 및 위상 계산은 이를 이해하기 위한 **전자기학·전송선로 이론 보충 학습**이다. 교재 그림은 저작권 보호 및 원본 품질을 위해 이 위키에 직접 복제하지 않고 페이지와 그림 번호로 안내한다.
+> 교재 Chapter 9에서는 PCB 기판 재료·공차, 전송선로 종류 및 mmWave 하드웨어 연결 문제를 다룬다. 본 노트의 전기장/자기장, Poynting vector, 50Ω 특성 임피던스와 주파수별 위상 비교은 이를 이해하기 위한 **전자기학·전송선로 이론 보충 학습**이다. 교재 그림은 저작권 보호 및 원본 품질을 위해 이 위키에 직접 복제하지 않고 페이지와 그림 번호로 안내한다.
 
 ## 10. 오늘 학습 점검
 
@@ -240,6 +245,6 @@ $$
 2. 전기장과 자기장은 어느 방향으로 형성되며, 에너지는 어느 쪽으로 이동할까?
 3. Ground Plane의 귀환 전류가 중요한 이유는?
 4. 선로 폭을 늘리면 특성 임피던스가 일반적으로 어떻게 달라지는가?
-5. 77GHz MIMO 배열의 채널별 선로 길이가 다르면 위상에 어떤 영향을 주는가?
+5. 동일한 1 mm 선로 길이 차이가 2.4 GHz와 77 GHz에서 다른 전기적 길이를 갖는 이유는?
 
-**다음 주제:** [[S-Parameters|Impedance Matching / Reflection / S11]] · [[Transmission Lines and PCB]] · [[77 GHz Radar Bands]]
+**관련 주제:** [[Frequency Scaling Examples]] ·  [[S-Parameters|Impedance Matching / Reflection / S11]] · [[Transmission Lines and PCB]] · [[77 GHz Radar Bands]]

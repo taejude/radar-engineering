@@ -31,7 +31,7 @@ $$
 
 ## 함께 공부할 문서
 
-[[FMCW Radar Basics]] · [[77 GHz Radar Bands]] · [[MIMO AoA Fundamentals]]
+[[FMCW Radar Basics]] · [[Frequency Scaling Examples]] · [[MIMO AoA Fundamentals]] · [[77 GHz Radar Bands]]
 
 ## 이해도 확인
 

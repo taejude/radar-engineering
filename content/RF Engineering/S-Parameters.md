@@ -6,7 +6,7 @@ tags: [rf, network-analysis]
 
 ## 개념
 
-Scattering parameters는 고주파 회로의 **입사파**와 **반사·전달파** 관계를 나타냅니다. 마이크로파 회로의 분석 및 VNA 측정에 널리 사용됩니다.
+Scattering parameters는 고주파 회로의 **입사파**와 **반사·전달파** 관계를 나타냅니다. RF·Microwave 회로의 분석 및 VNA 측정에 널리 사용됩니다. 특정한 중심 주파수(예: 77 GHz)에만 적용되는 개념이 아닙니다.
 
 2포트 네트워크의 입사파와 반사파 관계는 다음과 같습니다.
 
