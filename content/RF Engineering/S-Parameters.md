@@ -8,16 +8,34 @@ tags: [rf, network-analysis]
 
 Scattering parameters는 고주파 회로의 **입사파**와 **반사·전달파** 관계를 나타냅니다. 마이크로파 회로의 분석 및 VNA 측정에 널리 사용됩니다.
 
-2포트 회로는
+2포트 네트워크의 입사파와 반사파 관계는 다음과 같습니다.
 
-$$
-\begin{bmatrix}b_1\\b_2\end{bmatrix}
+$
+\begin{aligned}
+b_1 &= S_{11}a_1 + S_{12}a_2 \\
+b_2 &= S_{21}a_1 + S_{22}a_2
+\end{aligned}
+$
+
+같은 관계를 행렬로 쓰면 다음과 같습니다.
+
+$
+\begin{bmatrix}
+b_1 \\
+b_2
+\end{bmatrix}
 =
-\begin{bmatrix}S_{11}&S_{12}\\S_{21}&S_{22}\end{bmatrix}
-\begin{bmatrix}a_1\\a_2\end{bmatrix}
-$$
+\begin{bmatrix}
+S_{11} & S_{12} \\
+S_{21} & S_{22}
+\end{bmatrix}
+\begin{bmatrix}
+a_1 \\
+a_2
+\end{bmatrix}
+$
 
-로 표현합니다.
+위의 $a_1,a_2$는 각 포트의 입사파이고 $b_1,b_2$는 나가는 파입니다.
 
 - $S_{11}$: 입력 반사
 - $S_{21}$: 정방향 전달
