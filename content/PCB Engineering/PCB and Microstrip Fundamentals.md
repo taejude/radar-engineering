@@ -195,15 +195,15 @@ Microstrip의 $Z_0$는 주로 **선로 폭 $w$, 접지까지의 거리 $h$, 유�
 
 핵심 식은 특정 주파수에 한정되지 않는다.
 
-$\lambda_0=\frac{c}{f}$
+$$\lambda_0=\frac{c}{f}$$
 
 Quasi-TEM Microstrip의 저손실 근사에서
 
-$\lambda_g\approx\frac{c}{f\sqrt{\varepsilon_{\rm eff}}}$
+$$\lambda_g\approx\frac{c}{f\sqrt{\varepsilon_{\rm eff}}}$$
 
 이고, 선로 길이가 $\Delta l$만큼 다르면 진행파 위상차는
 
-$\Delta\phi=\frac{2\pi\Delta l}{\lambda_g}$
+$$\Delta\phi=\frac{2\pi\Delta l}{\lambda_g}$$
 
 이다.
 
