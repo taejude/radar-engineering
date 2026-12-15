@@ -1,5 +1,7 @@
 # IDEC PCB 설계 학습 노트
 
+**[전체 통합 학습 교재 (8단계)](complete-course.md)** — PCB 기초부터 RF/MMIC, MATLAB, 설계 및 측정 실습까지. 아래는 기존 학습 기록이다.
+
 참고 강의: [SoC 검증을 위한 PCB 설계 - 2019](https://www.idec.or.kr/vod/apply/view/?no=175)
 
 이 문서는 강의 원본이 아니라 학습 대화에서 정리한 요약 및 보충 설명이다.
